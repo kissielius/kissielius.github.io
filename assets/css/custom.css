@@ -158,3 +158,96 @@ p {
 #services .table tbody tr:nth-child(even) td {
   background-color: #f7f1fa;
 }
+/* LD10 – portreto judėjimas */
+@keyframes portreto-judejimas {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 transparent;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px #6b338c24;
+  }
+
+  60% {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px #6b338c40;
+  }
+
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+#about .col-lg-4:hover img {
+  animation: portreto-judejimas 1.6s ease-in-out;
+}
+
+/* LD10 – violetinis žiedas aplink GitHub mygtuką */
+@keyframes mygtuko-ziedas {
+  from {
+    box-shadow: 0 0 0 0 #6b338c80;
+  }
+
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+#contact .btn:hover,
+#contact .btn:focus-visible {
+  animation: mygtuko-ziedas 0.9s ease-out;
+}
+/* LD10 – krovimo indikatorius po „Paslaugų“ antrašte */
+#services .section-title::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 16px auto 0;
+  border: 3px solid #dfcce8;
+  border-top-color: #6b338c;
+  border-radius: 50%;
+  animation: indikatoriaus-sukimas 1s linear infinite;
+}
+
+@keyframes indikatoriaus-sukimas {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* LD10 – rombai abipus skilčių pavadinimų */
+.section-title h2::before,
+.section-title h2::after {
+  content: "";
+  display: inline-block;
+  position: static;
+  width: 9px;
+  height: 9px;
+  margin: 0 12px;
+  vertical-align: middle;
+  background-color: #6b338c;
+  animation: rombo-pulsavimas 2.4s ease-in-out infinite;
+}
+
+.section-title h2::after {
+  animation-delay: -1.2s;
+}
+
+@keyframes rombo-pulsavimas {
+  0%, 100% {
+    transform: rotate(45deg) scale(0.75);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: rotate(45deg) scale(1.15);
+    opacity: 1;
+  }
+}
