@@ -94,3 +94,33 @@ p {
   border-radius: 16px;
   background-color: #f7f1fa;
 }
+#portfolio .portfolio-filters li {
+  background-color: #f7f1fa;
+  color: #52256d;
+  border: 1px solid #d9c2e4;
+  border-radius: 18px;
+  padding: 6px 14px;
+}
+
+#portfolio .portfolio-filters li:hover,
+#portfolio .portfolio-filters li.filter-active {
+  background-color: #6b338c;
+  color: white;
+  border-color: #6b338c;
+}
+
+#scroll-top {
+  background-color: #52256d;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #52256d40;
+}
+
+#scroll-top i {
+  color: white;
+}
+
+#scroll-top:hover {
+  background-color: #6b338c;
+}
