@@ -124,3 +124,37 @@ p {
 #scroll-top:hover {
   background-color: #6b338c;
 }
+#services ul li::marker {
+  color: #6b338c;
+  content: "◆  ";
+}
+
+#services ol li::marker {
+  color: #6b338c;
+  font-family: Consolas, monospace;
+  font-weight: bold;
+}
+
+#services ul ul {
+  margin-top: 6px;
+  padding-left: 24px;
+}
+
+#services ul ul li::marker {
+  content: "–  ";
+}
+#services .table th,
+#services .table td {
+  padding: 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#services .table thead th {
+  background-color: #6b338c;
+  color: white;
+}
+
+#services .table tbody tr:nth-child(even) td {
+  background-color: #f7f1fa;
+}
