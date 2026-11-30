@@ -251,3 +251,71 @@ p {
     opacity: 1;
   }
 }
+/* LD10 – animuotas „Paslaugų“ skilties fonas */
+#services {
+  background-image: linear-gradient(
+    90deg,
+    #faf5ff 0%,
+    #faf5ff 30%,
+    #d1afe8 70%,
+    #d1afe8 100%
+  );
+  background-size: 250% 100%;
+  animation: paslaugu-fonas 3s ease-in-out infinite alternate;
+}
+
+@keyframes paslaugu-fonas {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+/* LD10 – dvi animuotos figūros po „Apie“ tekstu */
+#about .content::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+#about .content::after {
+  margin: 8px 0 8px 24px;
+  background-color: #6b338c;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  animation: trikampio-sukimas 6s linear infinite;
+}
+
+#about .content > p:last-child::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin-top: 24px;
+  border-radius: 50%;
+  background-color: #a76bc4;
+  animation: apskritimo-judejimas 2s ease-in-out infinite alternate;
+}
+
+@keyframes apskritimo-judejimas {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes trikampio-sukimas {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
