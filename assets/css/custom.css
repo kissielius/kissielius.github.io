@@ -356,3 +356,10 @@ p {
 #resume .resume-item::before {
   border-color: #6b338c;
 }
+#xp-juosta {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 6px 0;
+  accent-color: #6b338c;
+}

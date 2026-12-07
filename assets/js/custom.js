@@ -143,3 +143,137 @@ forma.addEventListener("reset", function () {
   document.getElementById("formos-rezultatas").replaceChildren();
   siusti.disabled = true;
 });
+/* LD12 – įgūdžių pažangos lenta */
+
+const igudziai = [
+  { pavadinimas: "Neuroniniai tinklai", busena: "Planuojama", xp: 80 },
+  { pavadinimas: "Vaizdų atpažinimas", busena: "Planuojama", xp: 70 },
+  { pavadinimas: "Duomenų analizė su MATLAB", busena: "Mokomasi", xp: 50 },
+  { pavadinimas: "SQL užklausos", busena: "Mokomasi", xp: 40 },
+  { pavadinimas: "Programavimas su Python", busena: "Atlikta", xp: 60 },
+  { pavadinimas: "HTML ir CSS pagrindai", busena: "Atlikta", xp: 40 }
+];
+
+const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
+
+function sukurtiIgudzioKortele(igudis) {
+  const kortele = document.createElement("article");
+  kortele.className = "border rounded bg-white p-3 mb-2";
+
+  const pavadinimas = document.createElement("h4");
+  pavadinimas.textContent = igudis.pavadinimas;
+
+  const taskai = document.createElement("p");
+  taskai.className = "mb-0";
+  taskai.textContent = `${igudis.xp} XP`;
+
+  const pasirinkimas = document.createElement("select");
+pasirinkimas.className = "form-select mt-2";
+pasirinkimas.setAttribute("aria-label", `${igudis.pavadinimas}: būsena`);
+
+for (const busena of busenos) {
+  const variantas = document.createElement("option");
+  variantas.value = busena;
+  variantas.textContent = busena;
+  pasirinkimas.appendChild(variantas);
+}
+
+pasirinkimas.value = igudis.busena;
+
+pasirinkimas.addEventListener("change", function () {
+  igudis.busena = pasirinkimas.value;
+  rodytiIgudziuLenta();
+});
+
+kortele.append(pavadinimas, taskai, pasirinkimas);
+  return kortele;
+}
+function atnaujintiPazanga() {
+  let bendrasXP = 0;
+  let atlikta = 0;
+
+  for (const igudis of igudziai) {
+    if (igudis.busena === "Atlikta") {
+      bendrasXP += igudis.xp;
+      atlikta++;
+    }
+  }
+
+  let lygis = 1;
+  let rangas = "Pradedantysis";
+
+  if (bendrasXP >= 300) {
+    lygis = 4;
+    rangas = "Profesionalas";
+  } else if (bendrasXP >= 150) {
+    lygis = 3;
+    rangas = "Specialistas";
+  } else if (bendrasXP >= 50) {
+    lygis = 2;
+    rangas = "Praktikantas";
+  }
+
+  const suvestine = document.getElementById("xp-suvestine");
+  suvestine.textContent = `${bendrasXP} XP · ${lygis} lygis · ${rangas}`;
+  atnaujintiIkona(lygis);
+  const lygiuPradzios = [0, 50, 150, 300];
+let procentai = 100;
+
+if (lygis < 4) {
+  const pradzia = lygiuPradzios[lygis - 1];
+  const kitaRiba = lygiuPradzios[lygis];
+  procentai = ((bendrasXP - pradzia) / (kitaRiba - pradzia)) * 100;
+}
+
+document.getElementById("xp-juosta").value = procentai;
+document.getElementById("xp-procentai").textContent = `${Math.round(procentai)} %`;
+  const isViso = igudziai.length;
+  const atliktaProcentais = Math.round((atlikta / isViso) * 100);
+
+  document.getElementById("igudziu-statistika").textContent =
+    `Iš viso įgūdžių: ${isViso} · Atlikta: ${atlikta} (${atliktaProcentais} %)`;
+}
+function rodytiIgudziuLenta() {
+  const lenta = document.getElementById("igudziu-lenta");
+  lenta.className = "row g-3";
+  lenta.replaceChildren();
+
+  for (const busena of busenos) {
+    const stulpelis = document.createElement("div");
+    stulpelis.className = "col-md-4";
+
+    const antraste = document.createElement("h3");
+    antraste.textContent = busena;
+    stulpelis.appendChild(antraste);
+
+    for (const igudis of igudziai) {
+      if (igudis.busena === busena) {
+        stulpelis.appendChild(sukurtiIgudzioKortele(igudis));
+      }
+    }
+
+        lenta.appendChild(stulpelis);
+  }
+
+  atnaujintiPazanga();
+}
+
+function atnaujintiIkona(lygis) {
+  const ikona = document.getElementById("lygio-ikona");
+
+  if (lygis === 1) {
+    ikona.src = "assets/img/pradedantysis.svg";
+    ikona.alt = "Pradedantysis";
+  } else if (lygis === 2) {
+    ikona.src = "assets/img/praktikantas.svg";
+    ikona.alt = "Praktikantas";
+  } else if (lygis === 3) {
+    ikona.src = "assets/img/specialistas.svg";
+    ikona.alt = "Specialistas";
+  } else {
+    ikona.src = "assets/img/profesionalas.svg";
+    ikona.alt = "Profesionalas";
+  }
+}
+
+rodytiIgudziuLenta();
