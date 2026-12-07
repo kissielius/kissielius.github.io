@@ -41,11 +41,11 @@ function patikrintiLauka(laukas) {
     }
   } else if (laukas.type === "email" && laukas.validity.typeMismatch) {
     klaida = "Įvesk el. paštą, pavyzdžiui, vardas@example.com.";
- } else if (laukas.id === "telefonas") {
-  if (!/^\+370 6\d{2} \d{5}$/.test(reiksme)) {
-    klaida = "Įvesk 8 skaitmenis. Pirmasis turi būti 6.";
-  }
-} else if (laukas.type === "number") {
+  } else if (laukas.id === "telefonas") {
+    if (!/^\+370 6\d{2} \d{5}$/.test(reiksme)) {
+      klaida = "Įvesk 8 skaitmenis. Pirmasis turi būti 6.";
+    }
+  } else if (laukas.type === "number") {
     const balas = laukas.valueAsNumber;
 
     if (!Number.isInteger(balas) || balas < 1 || balas > 10) {
@@ -75,8 +75,8 @@ function tikrintiPakeitima(ivykis) {
   if (laukas.matches("input[required]")) {
     patikrintiLauka(laukas);
     if (laukas.id === "telefonas" && ivykis.type === "input") {
-  formatuotiTelefona(laukas);
-}
+      formatuotiTelefona(laukas);
+    }
     atnaujintiMygtuka();
   }
 }
@@ -96,12 +96,13 @@ forma.addEventListener("submit", function (ivykis) {
     adresas: laukai.adresas.value.trim(),
     dizainas: laukai.dizainas.valueAsNumber,
     turinys: laukai.turinys.valueAsNumber,
-    navigacija: laukai.navigacija.valueAsNumber
+    navigacija: laukai.navigacija.valueAsNumber,
   };
 
   console.log(duomenys);
 
-  const vidurkis = (duomenys.dizainas + duomenys.turinys + duomenys.navigacija) / 3;
+  const vidurkis =
+    (duomenys.dizainas + duomenys.turinys + duomenys.navigacija) / 3;
   const rezultatas = document.getElementById("formos-rezultatas");
 
   const eilutes = [
@@ -112,7 +113,7 @@ forma.addEventListener("submit", function (ivykis) {
     `Adresas: ${duomenys.adresas}`,
     `Svetainės dizainas: ${duomenys.dizainas}`,
     `Turinio aiškumas: ${duomenys.turinys}`,
-    `Navigacija: ${duomenys.navigacija}`
+    `Navigacija: ${duomenys.navigacija}`,
   ];
 
   rezultatas.replaceChildren();
@@ -151,10 +152,43 @@ const igudziai = [
   { pavadinimas: "Duomenų analizė su MATLAB", busena: "Mokomasi", xp: 50 },
   { pavadinimas: "SQL užklausos", busena: "Mokomasi", xp: 40 },
   { pavadinimas: "Programavimas su Python", busena: "Atlikta", xp: 60 },
-  { pavadinimas: "HTML ir CSS pagrindai", busena: "Atlikta", xp: 40 }
+  { pavadinimas: "HTML ir CSS pagrindai", busena: "Atlikta", xp: 40 },
 ];
 
 const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
+
+const saugyklosRaktas = "ld12-igudziu-busenos";
+
+function issaugotiBusenas() {
+  const irasas = {};
+
+  for (const igudis of igudziai) {
+    irasas[igudis.pavadinimas] = igudis.busena;
+  }
+
+  localStorage.setItem(saugyklosRaktas, JSON.stringify(irasas));
+}
+
+function atkurtiBusenas() {
+  const tekstas = localStorage.getItem(saugyklosRaktas);
+  if (tekstas === null) return;
+
+  let irasas;
+  try {
+    irasas = JSON.parse(tekstas);
+  } catch {
+    return;
+  }
+
+  if (irasas === null || typeof irasas !== "object") return;
+
+  for (const igudis of igudziai) {
+    const busena = irasas[igudis.pavadinimas];
+    if (busenos.includes(busena)) {
+      igudis.busena = busena;
+    }
+  }
+}
 
 function sukurtiIgudzioKortele(igudis) {
   const kortele = document.createElement("article");
@@ -168,25 +202,70 @@ function sukurtiIgudzioKortele(igudis) {
   taskai.textContent = `${igudis.xp} XP`;
 
   const pasirinkimas = document.createElement("select");
-pasirinkimas.className = "form-select mt-2";
-pasirinkimas.setAttribute("aria-label", `${igudis.pavadinimas}: būsena`);
+  pasirinkimas.className = "form-select mt-2";
+  pasirinkimas.setAttribute("aria-label", `${igudis.pavadinimas}: būsena`);
 
-for (const busena of busenos) {
-  const variantas = document.createElement("option");
-  variantas.value = busena;
-  variantas.textContent = busena;
-  pasirinkimas.appendChild(variantas);
-}
+  for (const busena of busenos) {
+    const variantas = document.createElement("option");
+    variantas.value = busena;
+    variantas.textContent = busena;
+    pasirinkimas.appendChild(variantas);
+  }
 
-pasirinkimas.value = igudis.busena;
+  pasirinkimas.value = igudis.busena;
 
-pasirinkimas.addEventListener("change", function () {
-  igudis.busena = pasirinkimas.value;
-  rodytiIgudziuLenta();
-});
+  pasirinkimas.addEventListener("change", function () {
+    igudis.busena = pasirinkimas.value;
+    issaugotiBusenas();
+    rodytiIgudziuLenta();
+  });
 
-kortele.append(pavadinimas, taskai, pasirinkimas);
+  kortele.append(pavadinimas, taskai, pasirinkimas);
   return kortele;
+}
+function rodytiPasiekimus(atlikta, lygis) {
+  const pasiekimai = [
+    {
+      pavadinimas: "Įgūdžių atradėjas",
+      salyga: "Atlik bent 1 įgūdį.",
+      atrakintas: atlikta >= 1,
+    },
+    {
+      pavadinimas: "Įgūdžių meistras",
+      salyga: "Atlik bent 4 įgūdžius.",
+      atrakintas: atlikta >= 4,
+    },
+    {
+      pavadinimas: "Įgūdžių ekspertas",
+      salyga: "Pasiek 4 lygį.",
+      atrakintas: lygis >= 4,
+    },
+  ];
+
+  const vieta = document.getElementById("pasiekimai");
+  vieta.replaceChildren();
+
+  for (const pasiekimas of pasiekimai) {
+    const stulpelis = document.createElement("div");
+    stulpelis.className = "col-md-4";
+
+    const kortele = document.createElement("article");
+    kortele.className = "pasiekimo-kortele";
+    kortele.classList.toggle("atrakintas", pasiekimas.atrakintas);
+
+    const antraste = document.createElement("h4");
+    antraste.textContent = pasiekimas.pavadinimas;
+
+    const aprasymas = document.createElement("p");
+    aprasymas.textContent = pasiekimas.salyga;
+
+    const busena = document.createElement("strong");
+    busena.textContent = pasiekimas.atrakintas ? "Atrakinta" : "Neatrakinta";
+
+    kortele.append(antraste, aprasymas, busena);
+    stulpelis.appendChild(kortele);
+    vieta.appendChild(stulpelis);
+  }
 }
 function atnaujintiPazanga() {
   let bendrasXP = 0;
@@ -216,17 +295,19 @@ function atnaujintiPazanga() {
   const suvestine = document.getElementById("xp-suvestine");
   suvestine.textContent = `${bendrasXP} XP · ${lygis} lygis · ${rangas}`;
   atnaujintiIkona(lygis);
+  rodytiPasiekimus(atlikta, lygis);
   const lygiuPradzios = [0, 50, 150, 300];
-let procentai = 100;
+  let procentai = 100;
 
-if (lygis < 4) {
-  const pradzia = lygiuPradzios[lygis - 1];
-  const kitaRiba = lygiuPradzios[lygis];
-  procentai = ((bendrasXP - pradzia) / (kitaRiba - pradzia)) * 100;
-}
+  if (lygis < 4) {
+    const pradzia = lygiuPradzios[lygis - 1];
+    const kitaRiba = lygiuPradzios[lygis];
+    procentai = ((bendrasXP - pradzia) / (kitaRiba - pradzia)) * 100;
+  }
 
-document.getElementById("xp-juosta").value = procentai;
-document.getElementById("xp-procentai").textContent = `${Math.round(procentai)} %`;
+  document.getElementById("xp-juosta").value = procentai;
+  document.getElementById("xp-procentai").textContent =
+    `${Math.round(procentai)} %`;
   const isViso = igudziai.length;
   const atliktaProcentais = Math.round((atlikta / isViso) * 100);
 
@@ -252,7 +333,7 @@ function rodytiIgudziuLenta() {
       }
     }
 
-        lenta.appendChild(stulpelis);
+    lenta.appendChild(stulpelis);
   }
 
   atnaujintiPazanga();
@@ -275,5 +356,5 @@ function atnaujintiIkona(lygis) {
     ikona.alt = "Profesionalas";
   }
 }
-
+atkurtiBusenas();
 rodytiIgudziuLenta();

@@ -3,12 +3,24 @@ body {
   --heading-font: Consolas, "Courier New", monospace;
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
-h4 { font-size: 1.25rem; }
-h5 { font-size: 1.1rem; }
-h6 { font-size: 1rem; }
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+h4 {
+  font-size: 1.25rem;
+}
+h5 {
+  font-size: 1.1rem;
+}
+h6 {
+  font-size: 1rem;
+}
 
 .section-title h2 {
   color: #6b338c;
@@ -238,7 +250,8 @@ p {
 }
 
 @keyframes rombo-pulsavimas {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(45deg) scale(0.75);
     opacity: 0.5;
   }
@@ -362,4 +375,23 @@ p {
   height: 18px;
   margin: 6px 0;
   accent-color: #6b338c;
+}
+/* LD12 – pasiekimų kortelės */
+.pasiekimo-kortele {
+  height: 100%;
+  padding: 18px;
+  border: 2px solid #d5d2d7;
+  border-radius: 12px;
+  background-color: #f5f4f6;
+  color: #56515a;
+}
+
+.pasiekimo-kortele h4 {
+  color: inherit;
+}
+
+.pasiekimo-kortele.atrakintas {
+  border-color: #6b338c;
+  background-color: #f7f1fa;
+  color: #52256d;
 }
