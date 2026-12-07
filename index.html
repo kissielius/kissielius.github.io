@@ -469,6 +469,64 @@
   <a class="btn btn-outline-primary" href="https://github.com/kissielius">
     Atidaryti GitHub profilį
   </a>
+  <form id="kontaktu-forma" class="row g-3 text-start mt-3">
+  <h3 class="col-12">Atsiliepimas apie svetainę</h3>
+
+  <div class="col-md-6">
+    <label for="vardas" class="form-label">Vardas</label>
+    <input id="vardas" name="vardas" type="text" class="form-control" required>
+  </div>
+
+  <div class="col-md-6">
+    <label for="pavarde" class="form-label">Pavardė</label>
+    <input id="pavarde" name="pavarde" type="text" class="form-control" required>
+  </div>
+
+  <div class="col-md-6">
+    <label for="pastas" class="form-label">El. paštas</label>
+    <input id="pastas" name="pastas" type="email" class="form-control" required>
+  </div>
+
+  <div class="col-md-6">
+    <label for="telefonas" class="form-label">Telefono numeris</label>
+    <input id="telefonas" name="telefonas" type="tel" class="form-control"
+           placeholder="+370 6xx xxxxx" required>
+  </div>
+
+  <div class="col-12">
+    <label for="adresas" class="form-label">Adresas</label>
+    <input id="adresas" name="adresas" type="text" class="form-control" required>
+  </div>
+
+  <fieldset class="col-12">
+    <legend>Įvertink svetainę nuo 1 iki 10</legend>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="dizainas" class="form-label">Kaip vertini svetainės dizainą?</label>
+        <input id="dizainas" name="dizainas" type="number" min="1" max="10"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="turinys" class="form-label">Kiek aiškus svetainės turinys?</label>
+        <input id="turinys" name="turinys" type="number" min="1" max="10"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="navigacija" class="form-label">Kaip lengva rasti informaciją?</label>
+        <input id="navigacija" name="navigacija" type="number" min="1" max="10"
+               class="form-control" required>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="col-12">
+    <button id="siusti" type="submit" class="btn" disabled>Siųsti</button>
+  </div>
+</form>
+<div id="formos-rezultatas" class="mt-4 text-start" aria-live="polite"></div>
 </div>
       </section>
       <!-- /Contact Section -->
@@ -523,5 +581,6 @@
 
     <!-- Main JS File -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/custom.js"></script>
   </body>
 </html>
